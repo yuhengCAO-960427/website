@@ -21,6 +21,10 @@ const routes = [
     name: 'contact',
     component: () => import('../views/ContactView.vue'),
   },
+  { path: '/products', component: () => import('../views/CatalogView.vue'), meta: { catalog: 'products' } },
+  { path: '/solutions', component: () => import('../views/CatalogView.vue'), meta: { catalog: 'solutions' } },
+  { path: '/cases', component: () => import('../views/CatalogView.vue'), meta: { catalog: 'cases' } },
+  { path: '/insights', component: () => import('../views/CatalogView.vue'), meta: { catalog: 'insights' } },
 ]
 
 const router = createRouter({

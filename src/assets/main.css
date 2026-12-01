@@ -1,13 +1,17 @@
 :root {
   --color-primary: #2f6fed;
   --color-primary-dark: #1d4fc4;
+  --color-primary-soft: #eef4ff;
   --color-text: #1a1d29;
   --color-text-muted: #5b6270;
+  --color-text-subtle: #7b8494;
   --color-bg: #ffffff;
   --color-bg-alt: #f5f7fb;
   --color-border: #e4e8f0;
-  --max-width: 1200px;
-  --header-height: 64px;
+  --color-dark: #101a33;
+  --shadow-card: 0 12px 30px rgb(23 39 74 / 8%);
+  --max-width: 1440px;
+  --header-height: 56px;
 }
 
 * {
@@ -27,6 +31,7 @@ body {
   background: var(--color-bg);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -49,6 +54,11 @@ button {
   font-family: inherit;
 }
 
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .container {
   width: 100%;
   max-width: var(--max-width);
@@ -66,7 +76,9 @@ button {
   font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  min-height: 44px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-primary {
@@ -76,6 +88,8 @@ button {
 
 .btn-primary:hover {
   background: var(--color-primary-dark);
+  box-shadow: 0 8px 20px rgb(47 111 237 / 25%);
+  transform: translateY(-1px);
 }
 
 .btn-outline {
@@ -90,7 +104,7 @@ button {
 }
 
 .section {
-  padding: 64px 0;
+  padding: 88px 0;
 }
 
 .section-alt {
@@ -98,10 +112,32 @@ button {
 }
 
 .section-title {
-  font-size: 32px;
+  font-size: clamp(28px, 3vw, 38px);
   font-weight: 700;
   margin: 0 0 12px;
   text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.eyebrow::before {
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  content: '';
+}
+
+:focus-visible {
+  outline: 3px solid rgb(47 111 237 / 35%);
+  outline-offset: 3px;
 }
 
 .section-subtitle {
@@ -114,7 +150,7 @@ button {
 
 @media (max-width: 768px) {
   .section {
-    padding: 40px 0;
+    padding: 56px 0;
   }
 
   .section-title {
